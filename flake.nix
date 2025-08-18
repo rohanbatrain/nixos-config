@@ -218,15 +218,30 @@
             '';
           };
           python = pkgs.mkShell {
-            buildInputs = [
-              pkgs.python310
-              pkgs.python310Packages.pip
-              pkgs.uv
-            ];
+            buildInputs = let
+              pyPkgs = if pkgs.lib.hasAttr "python312Packages" pkgs then pkgs.python312Packages
+                       else if pkgs.lib.hasAttr "python311Packages" pkgs then pkgs.python311Packages
+                       else pkgs.python38Packages;
+              uvPkg = if pkgs.lib.hasAttr "uv" pyPkgs then pyPkgs.uv
+                      else if pkgs.lib.hasAttr "pyuv" pyPkgs then pyPkgs.pyuv
+                      else null;
+            in [ pkgs.python311 pyPkgs.pip ] ++ (if uvPkg != null then [ uvPkg ] else []);
             shellHook = ''
               # Minimal, TTY-only welcome message for Python shell
               if [ -t 1 ]; then
                 printf 'Welcome to Python Shell (uv) by RohanBatra\n'
+              fi
+            '';
+          };
+          flutter = pkgs.mkShell {
+            buildInputs = [
+              pkgs.flutter
+              # androidsdk is included for emulator/adb tooling when needed
+              pkgs.androidsdk
+            ];
+            shellHook = ''
+              if [ -t 1 ]; then
+                printf 'Welcome to Flutter Shell by RohanBatra\n'
               fi
             '';
           };

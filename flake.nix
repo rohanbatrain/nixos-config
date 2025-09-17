@@ -134,11 +134,11 @@
           pkgs.alacritty
           pkgs.git
           pkgs.openssh
-          # pkgs.uv
           pkgs.vscode
           pkgs.flutter
           pkgs.mongodb-compass
           pkgs.direnv
+
         ];
 
         security.pam.services.sudo_local.touchIdAuth = true;
@@ -146,9 +146,11 @@
         homebrew = {
           user = "rohan";
           enable = true;
-          brews = [ "mas" "gh" "docker-compose" ];
-          casks = [ "warp" "bitwarden" "github" "docker" ];
-          masApps = { };
+          brews = [ "mas" "gh" "docker-compose" "python-tk" "redis"];
+          casks = [ "warp" "github" "docker" "utm" "brave-browser" "localsend" "anki" "transmission" ];
+          masApps = {
+            "Bitwarden"= 1352778147;
+          };
           onActivation.cleanup = "zap";
         };
         
@@ -205,10 +207,13 @@
             buildInputs = [
               pkgs.nodejs
               pkgs.pnpm
+              pkgs.prisma
               pkgs.nodePackages.typescript
               pkgs.nodePackages."typescript-language-server"
               pkgs.nodePackages.eslint
               pkgs.nodePackages.prettier
+              pkgs.turso-cli
+              pkgs.uv
             ];
             shellHook = ''
               # Minimal, TTY-only welcome message
